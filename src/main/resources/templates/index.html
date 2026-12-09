@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<div th:replace="cabecalho :: head"></div>
+	<title>CRUD Ótica - Início</title>
+</head>
+<body>
+	<div th:replace="cabecalho :: navbar"></div>
+	<div class="container my-4">
+		<div class="jumbotron">
+			<h1 class="display-4">Sistema de Ótica</h1>
+			<p class="lead">Gerencie usuários, endereços, óculos e receitas oftalmológicas.</p>
+			<hr class="my-4">
+			<div class="row">
+				<div class="col-md-3 mb-3">
+					<a th:href="@{/users}" class="btn btn-primary btn-block btn-lg">Usuários</a>
+				</div>
+				<div class="col-md-3 mb-3">
+					<a th:href="@{/addresses}" class="btn btn-secondary btn-block btn-lg">Endereços</a>
+				</div>
+				<div class="col-md-3 mb-3">
+					<a th:href="@{/oculos}" class="btn btn-info btn-block btn-lg">Óculos</a>
+				</div>
+				<div class="col-md-3 mb-3">
+					<a th:href="@{/receitas}" class="btn btn-success btn-block btn-lg">Receitas</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

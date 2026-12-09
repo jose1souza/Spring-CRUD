@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<div th:replace="cabecalho :: head"></div>
+	<title>CRUD Ótica - Óculos</title>
+</head>
+<body>
+	<div th:replace="cabecalho :: navbar"></div>
+	<div class="container my-2">
+		<h2>Óculos</h2>
+		<form action="#"
+		      method="POST"
+		      th:action="@{/oculos/save}"
+		      th:object="${oculos}">
+
+			<input type="hidden" id="id" th:field="*{id}">
+
+			<div class="form-group col-4 px-0">
+				<label>Marca</label>
+				<input type="text" placeholder="Marca" class="form-control" th:field="*{marca}">
+				<span class="text-danger" th:if="${#fields.hasErrors('marca')}" th:errors="*{marca}"></span>
+			</div>
+
+			<div class="form-group col-4 px-0">
+				<label>Modelo</label>
+				<input type="text" placeholder="Modelo" class="form-control" th:field="*{modelo}">
+				<span class="text-danger" th:if="${#fields.hasErrors('modelo')}" th:errors="*{modelo}"></span>
+			</div>
+
+			<div class="form-group col-4 px-0">
+				<label>Cor</label>
+				<input type="text" placeholder="Cor" class="form-control" th:field="*{cor}">
+				<span class="text-danger" th:if="${#fields.hasErrors('cor')}" th:errors="*{cor}"></span>
+			</div>
+
+			<div class="form-group col-4 px-0">
+				<label>Preço</label>
+				<input type="number" step="0.01" placeholder="Preço" class="form-control" th:field="*{preco}">
+				<span class="text-danger" th:if="${#fields.hasErrors('preco')}" th:errors="*{preco}"></span>
+			</div>
+
+			<div class="form-group col-4 px-0">
+				<label>Receita Oftalmológica</label>
+				<select class="form-control" th:field="*{receita.id}">
+					<option value="">-- Selecione uma receita (opcional) --</option>
+					<option th:each="rec : ${receitasList}"
+					        th:value="${rec.id}"
+					        th:text="${'ID ' + rec.id + ' - OD: ' + rec.grauDireito + ' / OE: ' + rec.grauEsquerdo + ' (' + rec.dataEmissao + ')'}">
+					</option>
+				</select>
+			</div>
+
+			<button type="submit" class="btn btn-info col-2">Salvar</button>
+		</form>
+		<hr>
+		<a class="btn btn-secondary" th:href="@{/oculos}">Óculos</a>
+	</div>
+</body>
+</html>
