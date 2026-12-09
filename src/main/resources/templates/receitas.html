@@ -9,6 +9,7 @@
 		<div th:replace="cabecalho :: navbar"></div>
 		<div class="container my-2">
 			<h1>Receitas Oftalmológicas</h1>
+			<div th:if="${erro}" class="alert alert-danger" th:text="${erro}"></div>
 			<div>
 				<a th:href="@{/receitas/form}"
 				   class="btn btn-primary btn-sm mb-3 float-right">

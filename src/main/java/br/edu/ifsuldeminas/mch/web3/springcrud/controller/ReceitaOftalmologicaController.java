@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import br.edu.ifsuldeminas.mch.web3.springcrud.model.Oculos;
 import br.edu.ifsuldeminas.mch.web3.springcrud.model.ReceitaOftalmologica;
@@ -59,18 +60,18 @@ public class ReceitaOftalmologicaController {
 	}
 
 	@GetMapping("/receitas/delete/{id}")
-	public String receitaDelete(@PathVariable("id") Integer id) {
+	public String receitaDelete(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
 		Optional<ReceitaOftalmologica> receitaOpt = receitaRepo.findById(id);
 		if (receitaOpt.isEmpty()) {
 			throw new IllegalArgumentException("Id de receita inválido.");
 		}
 		ReceitaOftalmologica receita = receitaOpt.get();
 		if (receita.getOculos() != null) {
-			Oculos oculos = receita.getOculos();
-			oculos.setReceita(null);
-			oculosRepo.save(oculos);
+			redirectAttributes.addFlashAttribute("erro",
+					"Não é possível excluir esta receita porque ela está vinculada a um óculos.");
+			return "redirect:/receitas";
 		}
-		receitaRepo.delete(receita);
+		receitaRepo.deleteById(id);
 		return "redirect:/receitas";
 	}
 }
